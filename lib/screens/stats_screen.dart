@@ -30,14 +30,14 @@ class StatsScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Center(
             child: Stack(
               alignment: Alignment.center,
               children: [
                 SizedBox(
-                  width: 160,
-                  height: 160,
+                  width: 120,
+                  height: 120,
                   child: TweenAnimationBuilder<double>(
                     tween: Tween<double>(begin: 0, end: progress),
                     duration: const Duration(milliseconds: 1000),
@@ -45,7 +45,7 @@ class StatsScreen extends StatelessWidget {
                     builder: (context, value, _) {
                       return CircularProgressIndicator(
                         value: value,
-                        strokeWidth: 12,
+                        strokeWidth: 10,
                         backgroundColor: Colors.white.withOpacity(0.1),
                         color: const Color(0xFFF76B7C), // Pink theme color
                         strokeCap: StrokeCap.round,
@@ -59,21 +59,21 @@ class StatsScreen extends StatelessWidget {
                     Text(
                       '${(progress * 100).toInt()}%',
                       style: const TextStyle(
-                        fontSize: 36,
+                        fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
                     ),
                     const Text(
                       'Today',
-                      style: TextStyle(color: Colors.white70, fontSize: 16),
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
                     ),
                   ],
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 48),
+          const SizedBox(height: 24),
           const Text('Completion Density', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           Card(
@@ -101,21 +101,21 @@ class StatsScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 32),
-          const Text('Summary', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
+          const Text('Summary', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
           GridView.count(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             crossAxisCount: 2,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            childAspectRatio: 1.2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 2.6, // Short rectangular blocks
             children: [
-              _buildStatCard('Total Habits', '$totalHabits', Icons.track_changes, const Color(0xFF81D4A3)),
-              _buildStatCard('Completed', '$completedToday', Icons.check_circle, const Color(0xFF74B9FF)),
-              _buildStatCard('Pending', '$pendingToday', Icons.pending_actions, const Color(0xFFF997A6)),
-              _buildStatCard('Best Streak', '$longestStreak 🔥', Icons.local_fire_department, Colors.orange),
+              _buildCompactStatCard('Total', '$totalHabits', Icons.track_changes, const Color(0xFF81D4A3)),
+              _buildCompactStatCard('Completed', '$completedToday', Icons.check_circle, const Color(0xFF74B9FF)),
+              _buildCompactStatCard('Pending', '$pendingToday', Icons.pending_actions, const Color(0xFFF997A6)),
+              _buildCompactStatCard('Best Streak', '$longestStreak 🔥', Icons.local_fire_department, Colors.orange),
             ],
           ),
           const SizedBox(height: 40), // Padding for the docked FAB
@@ -124,39 +124,36 @@ class StatsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
-    return Card(
-      color: color.withOpacity(0.15),
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: color.withOpacity(0.4), width: 1),
+  Widget _buildCompactStatCard(String title, String value, IconData icon, Color color) {
+    return Container(
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.withOpacity(0.4), width: 1),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: color, size: 32),
-            const SizedBox(height: 12),
-            Text(
-              value,
-              style: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
+      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+      child: Row(
+        children: [
+          Icon(icon, color: color, size: 24),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  value,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                ),
+                Text(
+                  title,
+                  style: const TextStyle(fontSize: 12, color: Colors.white70),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
