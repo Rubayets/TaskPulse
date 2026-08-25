@@ -54,7 +54,7 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> {
     });
   }
 
-  void _completeSession() {
+  void _completeSession() async {
     Provider.of<HabitProvider>(context, listen: false).incrementHabit(widget.habit.id);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -62,6 +62,12 @@ class _FocusTimerScreenState extends State<FocusTimerScreen> {
         backgroundColor: Colors.green,
       ),
     );
+    
+    // Tiny delay allows the flutter pointer/inkwell animations to resolve 
+    // before destroying the screen, preventing the mouse_tracker assertion crash.
+    await Future.delayed(const Duration(milliseconds: 400));
+    if (!mounted) return;
+    
     Navigator.pop(context);
   }
 
