@@ -60,3 +60,30 @@ Pull requests are welcome! If you'd like to add a feature or fix a bug, please f
 
 ## 📄 License
 This project is open-source and available under the [MIT License](LICENSE).
+
+## Screenshots
+
+![Daily Tasks](./assets/Tasks.png)
+
+![Adding or Edit Task](./EditTask.png)
+
+![Settings](./assets/Settings.png)
+
+![Focus Timer](./assets/Focus.png)
+
+![Daily Journal and Viewing](./assets/DailyJournal.png)
+
+![Overview monthly](./assets/OverviewMonthly.png)
+
+![Summary daily](./assets/DailySummary.png)
+
+![Disabling Password](./assets/PasswordDisable.png)
+
+
+
+
+
+
+
+
+
