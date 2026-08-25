@@ -65,7 +65,7 @@ This project is open-source and available under the [MIT License](LICENSE).
 
 ![Daily Tasks](./assets/Tasks.png)
 
-![Adding or Edit Task](./EditTask.png)
+![Adding or Edit Task](./assets/EditTask.png)
 
 ![Settings](./assets/Settings.png)
 
